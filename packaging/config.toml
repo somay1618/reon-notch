@@ -1,0 +1,110 @@
+# Reon Glass preset for PixelPerch v1.4.2 (MIT licensed by Rover1218).
+# Change freely; source and LICENSE preserved separately.
+theme = "reon_glass"
+panels = ["music", "controls", "widgets", "calendar", "todo", "notes", "shelf", "taskmgr", "ai"]
+panels_version = 2
+
+[general]
+start_with_windows = false
+updates = false
+show_tray_icon = true
+follow = "primary"
+language = "system"
+windows_accent = false
+alt_tab = "windows"
+
+[island]
+shape = "floating"
+collapsed_w = 272.0
+collapsed_h = 36.0
+expanded_w = 600.0
+expanded_h = 300.0
+radius_collapsed = 18.0
+radius_expanded = 30.0
+top_offset = 7.0
+collapse_delay_ms = 500
+open_on = "hover"
+hover_delay_ms = 200
+key = "off"
+hide_in_fullscreen = true
+fullscreen_clock = false
+dodge = "slim"
+idle = "clock"
+clock_date = "day"
+slim_w = 100.0
+slim_h = 5.0
+solid = false
+music_title = true
+music_line = false
+reserve = false
+clock_size = 100.0
+
+[themes.reon_glass]
+backdrop = "glass"
+tint = "#101D1BE0"
+text = "#F0F6F1"
+subtext = "#A7BEB6"
+accent = "#87E2B2"
+
+[themes.reon_oled]
+backdrop = "solid"
+tint = "#0B1010"
+text = "#F3F4F5"
+subtext = "#9EA6AF"
+accent = "#79F0D0"
+
+[themes.reon_purple]
+backdrop = "glass"
+tint = "#1A172BDD"
+text = "#F6F1FF"
+subtext = "#BDB3D4"
+accent = "#C4AFFD"
+
+[music]
+lyrics = false
+closed_lyrics = false
+pin_closed_lyrics = false
+tint = true
+player = ""
+icons_only = true
+clock = true
+
+[clipboard]
+enabled = false
+capture_private = false
+paste_on_click = false
+
+[notifications]
+enabled = false
+
+[popups]
+volume = true
+mic = true
+caps_lock = true
+brightness = true
+bluetooth = false
+bluetooth_gone = false
+notifications = false
+wifi = false
+duration_ms = 1300
+
+[taskbar]
+enabled = false
+preview = false
+
+[preview]
+enabled = false
+
+[search]
+key = "off"
+
+[screenshots]
+key = "off"
+copy = false
+
+[widgets]
+place = ""
+units = "celsius"
+
+[wallpapers]
+daily = false

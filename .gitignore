@@ -1,0 +1,17 @@
+bin/
+obj/
+dist/
+*.user
+*.suo
+*.zip
+*.lnk
+*.tmp
+*.pdb
+*.log
+data/
+preferences.json
+productivity.json
+reminders.json
+developer-status.json
+config.reon-before-advanced.*
+notch-selftest*
