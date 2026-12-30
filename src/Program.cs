@@ -25,6 +25,23 @@ namespace ReonNotch {
      File.WriteAllLines(target,lines);return 0;
     }catch(Exception ex){File.WriteAllText(target,ex.ToString());return 1;}
    }
+   if(args.Contains("--files-self-test")){
+    var target=args.SkipWhile(x=>x!="--files-self-test").Skip(1).FirstOrDefault()??Path.Combine(Preferences.Folder,"files-self-test.txt");
+    try{Directory.CreateDirectory(Path.GetDirectoryName(target)!);File.WriteAllText(target,FileEngine.SelfTest());return 0;}catch(Exception ex){File.WriteAllText(target,ex.ToString());return 1;}
+   }
+   if(args.Contains("--files")){
+    using var wake=new EventWaitHandle(false,EventResetMode.AutoReset,@"LocalReonNotch.Files.Wake");
+    using var single=new Mutex(true,@"LocalReonNotch.Files.SingleInstance",out bool createdFiles);
+    if(!createdFiles){wake.Set();return 0;}
+    try{
+     var initial=args.SkipWhile(x=>x!="--files").Skip(1).FirstOrDefault();
+     var window=new ReonFilesWindow(prefs,initial);app.MainWindow=window;
+     window.Closed+=(_,_)=>app.Shutdown();
+     var registered=ThreadPool.RegisterWaitForSingleObject(wake,(_,__)=>app.Dispatcher.BeginInvoke(new Action(()=>{if(window.WindowState==WindowState.Minimized)window.WindowState=WindowState.Normal;window.Activate();window.Topmost=true;window.Topmost=false;})),null,-1,false);
+     try{app.Run(window);}finally{registered.Unregister(null);}
+     return 0;
+    }catch(Exception ex){try{Directory.CreateDirectory(Preferences.Folder);File.WriteAllText(Path.Combine(Preferences.Folder,"files-error.txt"),ex.ToString());}catch{}return 1;}
+   }
    if(args.Contains("--setup-classic")){var exe=args.SkipWhile(x=>x!="--setup-classic").Skip(1).FirstOrDefault();return exe==null?1:ClassicSetup.Run(exe);}
    if(args.Contains("--companion")){
     string panel=args.SkipWhile(x=>x!="--companion").Skip(1).FirstOrDefault()??"Hardware";
